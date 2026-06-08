@@ -1,0 +1,23 @@
+{
+  "name": "hexcraft-suite",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hexcraft streaming control suite — Twitch/Discord hub, control dashboard, and OBS overlays",
+  "workspaces": [
+    "shared",
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c magenta,cyan \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "npm run dev -w @hexcraft/server",
+    "dev:web": "npm run dev -w @hexcraft/web",
+    "build": "npm run build -w @hexcraft/web && npm run build -w @hexcraft/server",
+    "start": "npm run start -w @hexcraft/server",
+    "typecheck": "npm run typecheck -w @hexcraft/server && npm run typecheck -w @hexcraft/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.2"
+  }
+}

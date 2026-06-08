@@ -1,0 +1,213 @@
+:root {
+  --bg: #0e0b16;
+  --panel: #1a1426;
+  --panel-2: #241a36;
+  --accent: #a855f7;
+  --accent-2: #f0abfc;
+  --text: #ede9fe;
+  --muted: #9d8bb0;
+  --good: #34d399;
+  --bad: #f87171;
+  --idle: #6b7280;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ---- Dashboard ---------------------------------------------------------- */
+
+.dash {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+.dash h1 {
+  font-size: 1.6rem;
+  margin: 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dash .tagline {
+  color: var(--muted);
+  margin: 0.25rem 0 1.5rem;
+}
+
+.statusbar {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--panel);
+  border: 1px solid var(--panel-2);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--idle);
+}
+.dot.connected { background: var(--good); box-shadow: 0 0 8px var(--good); }
+.dot.disconnected { background: var(--bad); }
+.dot.disabled { background: var(--idle); }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-2);
+  border-radius: 14px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.panel h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.panel .hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0 0 1rem;
+}
+
+.row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+input[type='number'] {
+  width: 6rem;
+  background: var(--bg);
+  border: 1px solid var(--panel-2);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.95rem;
+}
+
+button {
+  background: linear-gradient(135deg, var(--accent), #7c3aed);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.08s ease, filter 0.15s ease;
+}
+button:hover { filter: brightness(1.12); }
+button:active { transform: translateY(1px); }
+
+.obs-url {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.obs-url code {
+  flex: 1;
+  background: var(--bg);
+  border: 1px solid var(--panel-2);
+  border-radius: 8px;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.85rem;
+  color: var(--accent-2);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.obs-url button { background: var(--panel-2); }
+
+.log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.log li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--panel-2);
+  font-size: 0.9rem;
+}
+.log li:last-child { border-bottom: none; }
+.log .when { color: var(--muted); font-variant-numeric: tabular-nums; }
+.log .src { color: var(--accent-2); font-size: 0.75rem; text-transform: uppercase; }
+.log .empty { color: var(--muted); padding: 0.5rem 0; }
+
+/* ---- Dice overlay ------------------------------------------------------- */
+
+.overlay-root {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+.die {
+  width: 180px;
+  height: 180px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #2a1a4a, #120a22);
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 40px rgba(168, 85, 247, 0.7), inset 0 0 30px rgba(168, 85, 247, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.die .value {
+  font-size: 5.5rem;
+  font-weight: 800;
+  color: var(--accent-2);
+  text-shadow: 0 0 18px rgba(240, 171, 252, 0.9);
+}
+
+.die-caption {
+  position: absolute;
+  bottom: -3.2rem;
+  width: 320px;
+  text-align: center;
+  color: var(--text);
+  font-size: 1.05rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+.die-caption .who { color: var(--accent-2); font-weight: 700; }
+.die-caption .max { color: var(--muted); }
